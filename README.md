@@ -1,10 +1,14 @@
 # Traceboard
 
+[Open the live demo](https://abanxiddiqui.github.io/traceboard/)
+
+Open QA-008 to try retesting, or add a new issue. Filters, activity notes and CSV exports work in the browser. Changes stay in this browser only. Use fictional data. The instructions below run the full Node.js and SQLite version locally.
+
 A local QA issue tracker for a release test cycle. Switch between board and list views, filter bugs by severity and assignee, capture reproduction steps, review test notes and export matching issues to CSV.
 
 ## Start
 
-With Node.js 24 or newer, run `npm test` then `npm start`. Open http://127.0.0.1:3100. No package installation, tokens or cloud database needed. This is a Node server, not a GitHub Pages site.
+With Node.js 24 or newer, run `npm test` then `npm start`. Open http://127.0.0.1:3100. No package installation, tokens or cloud database needed. The public demo uses a separate browser storage adapter.
 
 The first run adds ten fictional e-commerce issues. Set SEED=0 before starting to skip samples on an empty database. PORT and DB_FILE override the defaults of 3100 and traceboard.sqlite. Tests use an in-memory database.
 

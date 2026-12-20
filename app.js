@@ -1,3 +1,7 @@
+// Pages hosts static files. Keep the Node API for full-stack installations.
+const demo = location.hostname.endsWith(".github.io")
+  ? await import("./demo.js")
+  : null;
 const $ = (id) => document.getElementById(id);
 const esc = (value) =>
   String(value)
@@ -9,9 +13,12 @@ const code = (id) => "QA-" + String(id).padStart(3, "0");
 const palette = ["#7c8199", "#7156ed", "#df9026", "#18a788"];
 let data,
   visible = [],
-  view = localStorage.getItem("view") === "list" ? "list" : "board";
+  view = localStorage.getItem("traceboard.view") === "list" ? "list" : "board";
 const dialog = document.querySelector("dialog");
+if (demo)
+  document.querySelector(".local").textContent = "Demo · Saved in this browser";
 async function api(path = "", body) {
+  if (demo) return demo.request(path, body);
   const response = await fetch("/api/issues" + path, {
     method: body ? (path ? "PATCH" : "POST") : "GET",
     headers: { "Content-Type": "application/json" },
@@ -123,7 +130,7 @@ for (const id of ["search", "severity", "owner"])
 for (const id of ["board", "list"])
   $(id).onclick = () => {
     view = id;
-    localStorage.setItem("view", view);
+    localStorage.setItem("traceboard.view", view);
     if (data) render();
   };
 $("issues").onclick = async (e) => {
